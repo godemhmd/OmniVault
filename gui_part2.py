@@ -6,13 +6,20 @@ import crypto_engine, smart_decoder, archiver, stego_engine
 
 class OmniVaultApp(OmniVaultBase):
     def enable_paste(self, widget):
-        widget.bind("<Control-v>", lambda e: widget.event_generate("<<Paste>>"))
-        widget.bind("<Control-V>", lambda e: widget.event_generate("<<Paste>>"))
-        widget.bind("<Control-c>", lambda e: widget.event_generate("<<Copy>>"))
-        menu = Menu(widget, tearoff=0)
-        menu.add_command(label="Paste", command=lambda: widget.event_generate("<<Paste>>"))
-        menu.add_command(label="Copy", command=lambda: widget.event_generate("<<Copy>>"))
-        widget.bind("<Button-3>", lambda e: menu.tk_popup(e.x_root, e.y_root))
+        target = getattr(widget, "_entry", getattr(widget, "_textbox", widget))
+        def do_paste(event=None):
+            try:
+                text = self.clipboard_get()
+                target.insert("insert", text)
+            except Exception:
+                pass
+            return "break"
+        target.bind("<Control-v>", do_paste)
+        target.bind("<Control-V>", do_paste)
+        menu = Menu(target, tearoff=0)
+        menu.add_command(label="Paste", command=do_paste)
+        menu.add_command(label="Copy", command=lambda: target.event_generate("<<Copy>>"))
+        target.bind("<Button-3>", lambda e: menu.tk_popup(e.x_root, e.y_root))
 
     def build_main_ui(self):
         for w in self.winfo_children(): w.destroy()
