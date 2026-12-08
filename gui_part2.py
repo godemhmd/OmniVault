@@ -125,14 +125,14 @@ class OmniVaultApp(OmniVaultBase):
         self.arch_pwd.delete(0, "end")
 
     def select_arch_files(self):
-        files = filedialog.askopenfilenames()
+        files = filedialog.askopenfilenames(initialdir=os.path.expanduser("~/Desktop"))
         if files:
             self.arch_files = list(files)
             self.arch_lbl.configure(text=f"{len(self.arch_files)} files")
 
     def run_pack(self):
         if not self.arch_files: return
-        out = filedialog.asksaveasfilename(defaultextension=".vault")
+        out = filedialog.asksaveasfilename(initialdir=os.path.expanduser("~/Desktop"), defaultextension=".vault")
         if out:
             try:
                 archiver.pack_files(self.arch_files, out, self.arch_pwd.get() or None)
@@ -140,9 +140,9 @@ class OmniVaultApp(OmniVaultBase):
             except Exception as e: messagebox.showerror("Error", str(e))
 
     def run_unpack(self):
-        arch = filedialog.askopenfilename()
+        arch = filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if arch:
-            out_dir = filedialog.askdirectory()
+            out_dir = filedialog.askdirectory(initialdir=os.path.expanduser("~/Desktop"))
             if out_dir:
                 try:
                     archiver.unpack_files(arch, out_dir, self.arch_pwd.get() or None)
@@ -183,13 +183,13 @@ class OmniVaultApp(OmniVaultBase):
         self.lsb_txt.delete(0, "end")
 
     def pick_cover(self):
-        p = filedialog.askopenfilename()
+        p = filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if p:
             self.cover_path = p
             self.cover_lbl.configure(text=os.path.basename(p))
 
     def pick_secret(self):
-        p = filedialog.askopenfilename()
+        p = filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if p:
             self.secret_path = p
             self.secret_lbl.configure(text=os.path.basename(p))
@@ -203,23 +203,23 @@ class OmniVaultApp(OmniVaultBase):
                 if not self.secret_path:
                     messagebox.showerror("Error", self.t("Select secret file!", "اختر الملف السري!"))
                     return
-                out = filedialog.asksaveasfilename()
+                out = filedialog.asksaveasfilename(initialdir=os.path.expanduser("~/Desktop"))
                 if out:
                     stego_engine.hide_eof(self.cover_path, self.secret_path, out, self.stego_pwd.get() or None)
                     messagebox.showinfo("Success", self.t("Hidden successfully!", "تم الإخفاء بنجاح!"))
             else:
-                out = filedialog.asksaveasfilename(defaultextension=".png")
+                out = filedialog.asksaveasfilename(initialdir=os.path.expanduser("~/Desktop"), defaultextension=".png")
                 if out:
                     stego_engine.hide_lsb(self.cover_path, self.lsb_txt.get(), out)
                     messagebox.showinfo("Success", self.t("Text hidden!", "تم إخفاء النص!"))
         except Exception as e: messagebox.showerror("Error", str(e))
 
     def run_extract(self):
-        stego = self.cover_path or filedialog.askopenfilename()
+        stego = self.cover_path or filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if not stego: return
         try:
             if self.stego_mode.get().startswith("EOF"):
-                out_dir = filedialog.askdirectory()
+                out_dir = filedialog.askdirectory(initialdir=os.path.expanduser("~/Desktop"))
                 if out_dir:
                     res = stego_engine.extract_eof(stego, out_dir, self.stego_pwd.get() or None)
                     messagebox.showinfo("Success", f"Extracted: {res}")
@@ -258,13 +258,13 @@ class OmniVaultApp(OmniVaultBase):
         self.web_pwd.delete(0, "end")
 
     def pick_web_img(self):
-        p = filedialog.askopenfilename()
+        p = filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if p:
             self.web_img_path = p
             self.web_img_lbl.configure(text=os.path.basename(p))
 
     def pick_web_sec(self):
-        p = filedialog.askopenfilename()
+        p = filedialog.askopenfilename(initialdir=os.path.expanduser("~/Desktop"))
         if p:
             self.web_sec_path = p
             self.web_sec_lbl.configure(text=os.path.basename(p))
@@ -273,7 +273,7 @@ class OmniVaultApp(OmniVaultBase):
         if not self.web_img_path or not self.web_sec_path:
             messagebox.showerror("Error", self.t("Select image and secret file!", "اختر الصورة والملف السري!"))
             return
-        out = filedialog.asksaveasfilename(defaultextension=".html")
+        out = filedialog.asksaveasfilename(initialdir=os.path.expanduser("~/Desktop"), defaultextension=".html")
         if out:
             try:
                 stego_engine.create_web_wrapper(self.web_img_path, self.web_sec_path, out, self.web_url.get().strip(), self.web_pwd.get() or None)
