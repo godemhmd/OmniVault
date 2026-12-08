@@ -1,5 +1,6 @@
 import os, customtkinter as ctk
-from tkinter import filedialog, messagebox, Menu
+from tkinter import messagebox, Menu
+import native_dialog as filedialog
 from gui_part1 import OmniVaultBase, ar
 import crypto_engine, smart_decoder, archiver, stego_engine
 
