@@ -33,9 +33,13 @@ class OmniVaultBase(ctk.CTk):
         ctk.CTkLabel(self.auth_frame, text=title_txt, font=("Arial", 22, "bold")).pack(pady=(40, 20))
         self.pwd_entry = ctk.CTkEntry(self.auth_frame, placeholder_text=self.t("Enter Password", "أدخل كلمة المرور"), show="*", width=300, height=40)
         self.pwd_entry.pack(pady=10)
+        self.pwd_entry.bind("<Return>", lambda e: self.handle_auth())
+        self.pwd_entry.bind("<KP_Enter>", lambda e: self.handle_auth())
+        self.pwd_entry.focus()
         if first_run:
             self.confirm_entry = ctk.CTkEntry(self.auth_frame, placeholder_text=self.t("Confirm Password", "تأكيد كلمة المرور"), show="*", width=300, height=40)
             self.confirm_entry.pack(pady=10)
+            self.confirm_entry.bind("<Return>", lambda e: self.handle_auth())
             btn_txt = self.t("Save & Start", "حفظ وبدء التشغيل")
         else:
             btn_txt = self.t("Unlock", "فتح الأداة")
